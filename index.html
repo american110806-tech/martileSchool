@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Martilie International School — a modern one-page school website concept for Hill Station, Freetown."
+    />
+    <title>
+      Martilie International School | Excellence. Character. Future.
+    </title>
+    <style>
+      :root {
+        --navy: #071b3a;
+        --navy2: #0d2d5d;
+        --blue: #1464d2;
+        --cyan: #25b8ff;
+        --gold: #f2b84b;
+        --cream: #f7f9fc;
+        --ink: #10213b;
+        --muted: #64748b;
+        --white: #fff;
+        --line: rgba(15, 39, 72, 0.11);
+        --shadow: 0 20px 60px rgba(7, 27, 58, 0.12);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family:
+          Inter,
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        color: var(--ink);
+        background: #fff;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      button {
+        font: inherit;
+      }
+      .container {
+        width: min(1160px, 92%);
+        margin: auto;
+      }
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 50;
+        transition: 0.3s;
+      }
+      header.scrolled {
+        background: rgba(7, 27, 58, 0.94);
+        backdrop-filter: blur(14px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      }
+      .nav {
+        height: 82px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #fff;
+        font-weight: 900;
+        letter-spacing: 0.02em;
+      }
+      .logo-mark {
+        width: 43px;
+        height: 43px;
+        border-radius: 13px;
+        background: linear-gradient(135deg, var(--gold), #fff1b0);
+        display: grid;
+        place-items: center;
+        color: var(--navy);
+        font-weight: 1000;
+        box-shadow: 0 8px 24px rgba(242, 184, 75, 0.25);
+      }
+      .logo small {
+        display: block;
+        font-size: 10px;
+        letter-spacing: 0.18em;
+        opacity: 0.7;
+      }
+      nav ul {
+        display: flex;
+        gap: 30px;
+        list-style: none;
+        color: #e8f0fb;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      nav a {
+        opacity: 0.88;
+        transition: 0.2s;
+      }
+      nav a:hover {
+        opacity: 1;
+        color: var(--gold);
+      }
+      .nav-cta {
+        padding: 11px 18px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 999px;
+      }
+      .menu {
+        display: none;
+        background: none;
+        border: 0;
+        color: #fff;
+        font-size: 27px;
+      }
+      .hero {
+        min-height: 100vh;
+        position: relative;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(
+            circle at 78% 24%,
+            rgba(37, 184, 255, 0.22),
+            transparent 28%
+          ),
+          radial-gradient(
+            circle at 12% 75%,
+            rgba(242, 184, 75, 0.14),
+            transparent 24%
+          ),
+          linear-gradient(135deg, #06152f 0%, #0b2a58 58%, #0a3b79 100%);
+        color: #fff;
+        overflow: hidden;
+      }
+      .hero:after {
+        content: "";
+        position: absolute;
+        inset: auto -10% -180px;
+        height: 330px;
+        background: #fff;
+        transform: rotate(-4deg);
+      }
+      .grid-glow {
+        position: absolute;
+        inset: 0;
+        opacity: 0.12;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.2) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.2) 1px, transparent 1px);
+        background-size: 55px 55px;
+        mask-image: linear-gradient(to bottom, #000, transparent 85%);
+      }
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        padding-top: 70px;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 70px;
+        align-items: center;
+      }
+      .kicker {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        color: #ccecff;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        font-weight: 900;
+        margin-bottom: 18px;
+      }
+      .kicker span {
+        width: 8px;
+        height: 8px;
+        background: var(--gold);
+        border-radius: 50%;
+        box-shadow: 0 0 20px var(--gold);
+      }
+      h1 {
+        font-size: clamp(48px, 7vw, 84px);
+        line-height: 0.96;
+        letter-spacing: -0.055em;
+        max-width: 780px;
+      }
+      h1 em {
+        font-style: normal;
+        color: #79d7ff;
+      }
+      .hero p {
+        font-size: 18px;
+        color: #d4e3f4;
+        max-width: 630px;
+        margin: 26px 0 32px;
+      }
+      .actions {
+        display: flex;
+        gap: 13px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 21px;
+        border-radius: 12px;
+        font-weight: 900;
+        font-size: 14px;
+        transition: 0.25s;
+        cursor: pointer;
+      }
+      .btn-primary {
+        background: var(--gold);
+        color: var(--navy);
+        box-shadow: 0 12px 35px rgba(242, 184, 75, 0.25);
+      }
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 18px 40px rgba(242, 184, 75, 0.34);
+      }
+      .btn-ghost {
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        color: #fff;
+        background: rgba(255, 255, 255, 0.05);
+      }
+      .btn-ghost:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-3px);
+      }
+      .hero-card {
+        background: rgba(255, 255, 255, 0.09);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 28px;
+        padding: 24px;
+        backdrop-filter: blur(14px);
+        box-shadow: var(--shadow);
+        animation: float 5s ease-in-out infinite;
+      }
+      .hero-card-top {
+        height: 290px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #164d92, #0a244c);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: flex-end;
+        padding: 22px;
+      }
+      .hero-card-top:before {
+        content: "";
+        position: absolute;
+        width: 210px;
+        height: 210px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 50%;
+        right: -50px;
+        top: -55px;
+        box-shadow:
+          0 0 0 35px rgba(255, 255, 255, 0.035),
+          0 0 0 70px rgba(255, 255, 255, 0.02);
+      }
+      .mono-school {
+        position: relative;
+        font-size: 64px;
+        font-weight: 1000;
+        line-height: 0.9;
+        color: #fff;
+      }
+      .mono-school small {
+        display: block;
+        font-size: 12px;
+        letter-spacing: 0.2em;
+        color: #a9dfff;
+        margin-top: 10px;
+      }
+      .stat-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .stat {
+        padding: 13px;
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.07);
+      }
+      .stat strong {
+        display: block;
+        font-size: 22px;
+        color: #fff;
+      }
+      .stat span {
+        font-size: 10px;
+        color: #b9cce2;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      section {
+        padding: 100px 0;
+      }
+      .section-head {
+        max-width: 700px;
+        margin-bottom: 48px;
+      }
+      .eyebrow {
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--blue);
+        font-weight: 1000;
+        margin-bottom: 12px;
+      }
+      h2 {
+        font-size: clamp(34px, 4vw, 54px);
+        line-height: 1.03;
+        letter-spacing: -0.04em;
+      }
+      .section-head p {
+        color: var(--muted);
+        font-size: 17px;
+        margin-top: 16px;
+      }
+      .about {
+        background: var(--cream);
+      }
+      .about-grid {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        gap: 70px;
+        align-items: center;
+      }
+      .feature-panel {
+        background: var(--navy);
+        border-radius: 30px;
+        padding: 34px;
+        color: #fff;
+        position: relative;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+      .feature-panel:after {
+        content: "";
+        position: absolute;
+        width: 240px;
+        height: 240px;
+        border-radius: 50%;
+        right: -100px;
+        bottom: -100px;
+        background: rgba(37, 184, 255, 0.15);
+      }
+      .feature-panel h3 {
+        font-size: 28px;
+        line-height: 1.1;
+        margin-bottom: 14px;
+      }
+      .feature-panel p {
+        color: #c6d5e8;
+      }
+      .feature-list {
+        margin-top: 25px;
+        display: grid;
+        gap: 12px;
+      }
+      .feature-list div {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        font-size: 14px;
+        color: #e4edf7;
+      }
+      .check {
+        width: 25px;
+        height: 25px;
+        border-radius: 8px;
+        background: rgba(242, 184, 75, 0.16);
+        color: var(--gold);
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .copy p {
+        color: var(--muted);
+        margin: 0 0 18px;
+        font-size: 16px;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      .card {
+        padding: 27px;
+        border: 1px solid var(--line);
+        border-radius: 23px;
+        background: #fff;
+        transition: 0.3s;
+        box-shadow: 0 8px 30px rgba(7, 27, 58, 0.045);
+      }
+      .card:hover {
+        transform: translateY(-7px);
+        box-shadow: var(--shadow);
+      }
+      .icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 15px;
+        background: #edf6ff;
+        color: var(--blue);
+        display: grid;
+        place-items: center;
+        font-size: 23px;
+        margin-bottom: 20px;
+      }
+      .card h3 {
+        font-size: 20px;
+        margin-bottom: 8px;
+      }
+      .card p {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .showcase {
+        background: #fff;
+      }
+      .showcase-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 18px;
+      }
+      .show {
+        min-height: 250px;
+        border-radius: 25px;
+        padding: 28px;
+        color: #fff;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: flex-end;
+      }
+      .show:before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(0deg, rgba(0, 0, 0, 0.58), transparent 70%);
+      }
+      .show > div {
+        position: relative;
+        z-index: 1;
+      }
+      .show.big {
+        min-height: 520px;
+        background: linear-gradient(135deg, #0b2d5b, #1273b7);
+      }
+      .show.small1 {
+        background: linear-gradient(135deg, #12233f, #426b9c);
+      }
+      .show.small2 {
+        background: linear-gradient(135deg, #7b5722, #d49a3e);
+      }
+      .show h3 {
+        font-size: 25px;
+      }
+      .show p {
+        font-size: 13px;
+        color: #e1eaf3;
+        margin-top: 4px;
+      }
+      .side {
+        display: grid;
+        gap: 18px;
+      }
+      .quote {
+        background: var(--cream);
+        padding: 100px 0;
+      }
+      .quote-box {
+        max-width: 900px;
+        margin: auto;
+        text-align: center;
+      }
+      .quote-mark {
+        font-size: 80px;
+        line-height: 0.6;
+        color: var(--gold);
+        font-family: Georgia;
+      }
+      .quote blockquote {
+        font-size: clamp(28px, 4vw, 48px);
+        line-height: 1.12;
+        letter-spacing: -0.035em;
+        font-weight: 800;
+        margin: 20px 0;
+      }
+      .quote cite {
+        font-style: normal;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .cta {
+        padding: 70px 0;
+        background: var(--navy);
+        color: #fff;
+      }
+      .cta-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+      }
+      .cta h2 {
+        max-width: 700px;
+      }
+      .cta p {
+        color: #c4d3e5;
+        margin-top: 10px;
+      }
+      footer {
+        background: #041229;
+        color: #a9b9cc;
+        padding: 28px 0;
+        font-size: 12px;
+      }
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        align-items: center;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+      @keyframes float {
+        50% {
+          transform: translateY(-9px);
+        }
+      }
+      @media (max-width: 850px) {
+        nav ul {
+          display: none;
+          position: absolute;
+          top: 72px;
+          left: 4%;
+          right: 4%;
+          padding: 18px;
+          background: rgba(7, 27, 58, 0.98);
+          border-radius: 18px;
+          flex-direction: column;
+          gap: 17px;
+        }
+        nav ul.open {
+          display: flex;
+        }
+        .menu {
+          display: block;
+        }
+        .nav-cta {
+          display: none;
+        }
+        .hero-content,
+        .about-grid,
+        .showcase-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero {
+          min-height: auto;
+          padding: 120px 0 120px;
+        }
+        .hero-content {
+          gap: 45px;
+        }
+        .hero-card {
+          max-width: 560px;
+        }
+        .hero-card-top {
+          height: 230px;
+        }
+        .cards {
+          grid-template-columns: 1fr;
+        }
+        section {
+          padding: 75px 0;
+        }
+        .show.big {
+          min-height: 350px;
+        }
+        .side {
+          grid-template-columns: 1fr 1fr;
+        }
+        .cta-box,
+        .footer-inner {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+      }
+      @media (max-width: 520px) {
+        h1 {
+          font-size: 48px;
+        }
+        .hero p {
+          font-size: 16px;
+        }
+        .side {
+          grid-template-columns: 1fr;
+        }
+        .show {
+          min-height: 230px;
+        }
+        .stat strong {
+          font-size: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header id="header">
+      <div class="container nav">
+        <a
+          class="logo"
+          href="#home"
+          aria-label="Martilie International School home"
+        >
+          <div class="logo-mark">MI</div>
+          <div>Martilie <small>INTERNATIONAL SCHOOL</small></div>
+        </a>
+        <nav>
+          <button class="menu" id="menu" aria-label="Open navigation">
+            ☰
+          </button>
+          <ul id="navList">
+            <li><a href="#about">About</a></li>
+            <li><a href="#strengths">Why Martilie</a></li>
+            <li><a href="#life">School Life</a></li>
+            <li><a href="#contact" class="nav-cta">Enquire</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="grid-glow"></div>
+        <div class="container hero-content">
+          <div class="reveal">
+            <div class="kicker"><span></span> Hill Station · Freetown</div>
+            <h1>Where young minds <em>grow</em> into future leaders.</h1>
+            <p>
+              Martilie International School combines academic ambition,
+              character development and a forward-looking learning environment
+              for boys and girls in Freetown.
+            </p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#contact"
+                >Start a conversation</a
+              >
+              <a class="btn btn-ghost" href="#about">Discover Martilie</a>
+            </div>
+          </div>
+          <div class="hero-card reveal">
+            <div class="hero-card-top">
+              <div class="mono-school">
+                MI<small>EXCELLENCE · CHARACTER · FUTURE</small>
+              </div>
+            </div>
+            <div class="stat-row">
+              <div class="stat">
+                <strong>100%</strong><span>BECE pass rate*</span>
+              </div>
+              <div class="stat">
+                <strong>Hill</strong><span>Station, Freetown</span>
+              </div>
+              <div class="stat">
+                <strong>Future</strong><span>Focused learning</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about" id="about">
+        <div class="container about-grid">
+          <div class="feature-panel reveal">
+            <div class="eyebrow" style="color: #79d7ff">
+              A school with a story
+            </div>
+            <h3>More than a classroom.</h3>
+            <p>
+              Martilie has built a presence around education, student
+              development and activities that extend beyond conventional
+              classroom learning.
+            </p>
+            <div class="feature-list">
+              <div>
+                <span class="check">✓</span
+                ><span>Private international secondary education</span>
+              </div>
+              <div>
+                <span class="check">✓</span
+                ><span>Academic achievement and student development</span>
+              </div>
+              <div>
+                <span class="check">✓</span
+                ><span>Technology, coding and innovation interests</span>
+              </div>
+              <div>
+                <span class="check">✓</span
+                ><span
+                  >Sports, public speaking and school community activities</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="copy reveal">
+            <div class="eyebrow">About Martilie</div>
+            <h2>A strong foundation for tomorrow.</h2>
+            <p>
+              Located off Regent Road in Hill Station, Martilie International
+              School is an established private school serving boys and girls in
+              Freetown.
+            </p>
+            <p>
+              The school's public record includes strong examination
+              performance. In the Ministry of Basic and Senior Secondary
+              Education's 2019 BECE school data, Martilie recorded a 100%
+              general pass rate for its 11 candidates. In the 2022 BECE final
+              entry, 19 candidates were recorded.
+            </p>
+            <a class="btn btn-primary" href="#strengths"
+              >Explore the experience</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section id="strengths">
+        <div class="container">
+          <div class="section-head reveal">
+            <div class="eyebrow">What sets the experience apart</div>
+            <h2>Education designed to develop the whole student.</h2>
+            <p>
+              A modern school experience should prepare students for
+              examinations, communication, technology, teamwork and life beyond
+              school.
+            </p>
+          </div>
+          <div class="cards">
+            <article class="card reveal">
+              <div class="icon">✦</div>
+              <h3>Academic Excellence</h3>
+              <p>
+                A culture that takes academic performance seriously while giving
+                students room to develop confidence and curiosity.
+              </p>
+            </article>
+            <article class="card reveal">
+              <div class="icon">⌘</div>
+              <h3>Technology & Coding</h3>
+              <p>
+                Technology-oriented activities help students build digital
+                confidence and begin thinking like creators and problem-solvers.
+              </p>
+            </article>
+            <article class="card reveal">
+              <div class="icon">◎</div>
+              <h3>Beyond the Classroom</h3>
+              <p>
+                Sports, public speaking and student activities create
+                opportunities to develop teamwork, discipline and leadership.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="showcase" id="life">
+        <div class="container">
+          <div class="section-head reveal">
+            <div class="eyebrow">School life</div>
+            <h2>Learning should be something students remember.</h2>
+          </div>
+          <div class="showcase-grid">
+            <div class="show big reveal">
+              <div>
+                <h3>Discover. Build. Lead.</h3>
+                <p>
+                  A school culture that connects learning with confidence,
+                  creativity and participation.
+                </p>
+              </div>
+            </div>
+            <div class="side">
+              <div class="show small1 reveal">
+                <div>
+                  <h3>STEM & Innovation</h3>
+                  <p>Curiosity turned into practical thinking.</p>
+                </div>
+              </div>
+              <div class="show small2 reveal">
+                <div>
+                  <h3>Community & Character</h3>
+                  <p>Growing responsible, capable young people.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="quote">
+        <div class="container quote-box reveal">
+          <div class="quote-mark">“</div>
+          <blockquote>
+            Give a child knowledge, confidence and character — and you give them
+            a foundation for the future.
+          </blockquote>
+          <cite>Martilie International School — website concept</cite>
+        </div>
+      </section>
+
+      <section class="cta" id="contact">
+        <div class="container cta-box">
+          <div class="reveal">
+            <div class="eyebrow" style="color: #79d7ff">
+              Admissions & enquiries
+            </div>
+            <h2>Ready to discover what Martilie can become?</h2>
+            <p>
+              Visit the school or contact the administration to learn more about
+              admissions, programmes and school life.
+            </p>
+          </div>
+          <div class="actions reveal">
+            <a
+              class="btn btn-primary"
+              href="https://www.facebook.com/Martilie.international2005/"
+              target="_blank"
+              rel="noopener"
+              >Visit Facebook</a
+            >
+            <a class="btn btn-ghost" href="#home">Back to top</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <div>
+          © <span id="year"></span> Martilie International School. Concept
+          website.
+        </div>
+        <div>Hill Station · Freetown, Sierra Leone</div>
+      </div>
+    </footer>
+
+    <script>
+      const header = document.getElementById("header");
+      const menu = document.getElementById("menu");
+      const navList = document.getElementById("navList");
+      window.addEventListener("scroll", () =>
+        header.classList.toggle("scrolled", scrollY > 20),
+      );
+      menu.addEventListener("click", () => navList.classList.toggle("open"));
+      document
+        .querySelectorAll("#navList a")
+        .forEach((a) =>
+          a.addEventListener("click", () => navList.classList.remove("open")),
+        );
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.12 },
+      );
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
